@@ -14,6 +14,7 @@ dynamic = ["version"]
 dependencies = ["PyYAML"]
 
 [project.urls]
+Documentation = "https://docs.tendril.link/projects/tendril-utils-yaml/en/latest/"
 Source = "https://github.com/tendril-framework/tendril-utils-yaml"
 Issues = "https://github.com/tendril-framework/tendril-utils-yaml/issues"
 

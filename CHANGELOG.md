@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.0 — 2026-12-28
+
 - Require Python 3.12+ and PyYAML. Drop the runtime dependency on tendril-utils-fsutils.
 - Build with Hatchling and hatch-vcs and use native shared namespaces.
 - Load project.d fragments in filename order, including nested keys and symlinks.
