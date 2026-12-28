@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.27", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tendril-utils-yaml"
+description = "Load, compose and emit YAML documents with ordered directory fragments."
+readme = "README.rst"
+authors = [{name = "Chintalagiri Shashank", email = "shashank@chintal.in"}]
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dynamic = ["version"]
+dependencies = ["PyYAML"]
+
+[project.urls]
+Source = "https://github.com/tendril-framework/tendril-utils-yaml"
+Issues = "https://github.com/tendril-framework/tendril-utils-yaml/issues"
+
+[project.optional-dependencies]
+docs = ["tendril-sphinx>=0.1.0"]
+
+[dependency-groups]
+test = ["pytest"]
+lint = ["ruff"]
+typing = ["ty"]
+dev = ["tox>=4.22", "tox-uv", "build", "twine", {include-group="test"}, {include-group="lint"}, {include-group="typing"}]
+
+[tool.hatch.version]
+source = "vcs"
+
+[tool.hatch.build]
+exclude = ["**/.gitkeep", "**/__pycache__"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tendril"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/docs", "/README.rst", "/LICENSE", "/CHANGELOG.md", "/pyproject.toml", "/tox.ini"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+extend-select = ["ANN", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"

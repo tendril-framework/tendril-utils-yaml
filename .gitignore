@@ -143,3 +143,9 @@ fabric.properties
 
 .coveralls.yml
 
+
+# Local development environments and build products
+.venv/
+uv.lock
+.ruff_cache/
+_build/
